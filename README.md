@@ -1,5 +1,7 @@
 # C# Unboxed
 
+**Live app: https://pooja-manvani.github.io/csharp-unboxed/**
+
 **Concepts, opened up.** An interactive, visual way to learn the C# / .NET roadmap: 8 modules, 133 concepts, from data types to OAuth.
 
 Each concept has:
@@ -11,6 +13,15 @@ Each concept has:
 - deep-dive drawers (ⓘ) on key parts
 - optional audio narration (browser text-to-speech)
 - numbered learning path (2.1, 2.1.3 …) with progress saved in your browser
+
+## Feedback
+
+This is an early version, built in one go, so feedback is very welcome!
+
+- **On a specific concept:** open it in the app and click **Suggest a fix**. The form opens with the concept already filled in.
+- **Bugs or ideas:** [open an issue](https://github.com/Pooja-Manvani/csharp-unboxed/issues/new/choose) and pick a form.
+
+You'll need a free GitHub account to submit.
 
 ## Run it
 

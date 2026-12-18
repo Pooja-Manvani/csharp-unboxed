@@ -1,0 +1,44 @@
+name: Concept feedback
+description: Something wrong, unclear or missing in a concept (text, code, animation)
+title: "[concept] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **C# Unboxed**! 🙌
+        If you clicked **Suggest a fix** in the app, the concept is already filled in.
+  - type: input
+    id: concept
+    attributes:
+      label: Concept
+      description: Number and name, e.g. "2.3.1 Collections in C#"
+      placeholder: 2.3.1 Collections in C#
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of feedback?
+      options:
+        - Explanation is wrong or unclear
+        - Code example has a bug or is outdated
+        - Animation / picture lesson is confusing
+        - Please add a picture lesson for this concept
+        - Missing topic or detail
+        - Typo / small fix
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What's the problem?
+      description: Which part (definition, flow step, code example, deep dive...) and what confused you.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggestion (optional)
+      description: How would you explain or fix it? Code snippets welcome.

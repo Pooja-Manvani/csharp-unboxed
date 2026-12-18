@@ -32,13 +32,17 @@ header h1 span{opacity:.65;font-weight:500}
 .ovbar i{display:block;height:100%;background:#fff;width:0;transition:width .4s}
 #q{width:240px;min-height:44px;border:0;border-radius:10px;padding:8px 12px;background:rgba(255,255,255,.16);color:#fff;font-size:16px}
 #q::placeholder{color:rgba(255,255,255,.75)}
+.fb{color:#fff;font-weight:600;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.fb:hover{background:rgba(255,255,255,.15)}
+.dact{display:flex;gap:8px;flex-wrap:wrap}
+a.btn{color:inherit;text-decoration:none}
 .shell{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:0}
 @media(max-width:1000px){.shell{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header><div class="hin">
 <h1>C# Unboxed <span>· concepts, opened up</span></h1>
 <div class="hr"><div class="ov"><b id="pc">0</b><span id="pt">of 0 learned</span><div class="ovbar"><i id="pb"></i></div></div>
-<input id="q" type="search" placeholder="Search any concept" aria-label="Search concepts"></div>
+<input id="q" type="search" placeholder="Search any concept" aria-label="Search concepts"><a class="fb" href="https://github.com/Pooja-Manvani/csharp-unboxed/issues/new/choose" target="_blank" rel="noopener">Give feedback</a></div>
 </div></header>
 
 <style>
@@ -286,6 +290,8 @@ function progress(){$('pc').textContent=done.size;$('pt').textContent=`of ${all.
 function path(active){const C=2*Math.PI*19;$('trk').innerHTML=M.map(m=>{const{n,d}=mstat(m);return`<button class="md" data-m="${m.id}" aria-current="${m.id===active}"><span class="ring"><svg viewBox="0 0 44 44" width="100%" height="100%"><circle class="bgc" cx="22" cy="22" r="19"/><circle class="fg" cx="22" cy="22" r="19" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-d/n)}"/></svg><b>${m.i+1}</b></span><span><span class="nm">${esc(m.name)}</span><small>${d} of ${n} learned</small></span></button>${m.id===active?`<div class="sub">${m.groups.map(g=>{const gd=g.items.filter(c=>done.has(c.id)).length;return`<button class="sg${P&&P.c.grp===g?' cur':''}" data-g="${g.gid}" data-gm="${m.id}"><span class="sn">${g.num}</span><span class="st">${esc(g.g)}</span><small>${gd}/${g.items.length}</small></button>`}).join('')}</div>`:''}`}).join('');
  const a=$('trk').querySelector('[aria-current=true]');if(a&&innerWidth<=1000)hs($('trk'),a)}
 const hs=(box,el)=>{const l=el.offsetLeft-box.offsetLeft;if(l<box.scrollLeft||l+el.offsetWidth>box.scrollLeft+box.clientWidth)box.scrollLeft=l-8};
+const REPO='https://github.com/Pooja-Manvani/csharp-unboxed';
+const fbUrl=c=>`${REPO}/issues/new?template=concept-feedback.yml&title=${encodeURIComponent(`[${c.num}] ${c.t}: `)}&concept=${encodeURIComponent(`${c.num} ${c.t}`)}`;
 const card=c=>`<button class="card${done.has(c.id)?' done':''}" data-c="${c.id}"><span class="chk"></span><span class="num">${c.num}</span><h4>${esc(c.t)}</h4><p>${esc(c.d)}</p></button>`;
 
 function list(){
@@ -307,7 +313,7 @@ function hl(line){let out='',last=0;line.replace(RX,(m,c,s,ch,k,n,t,i)=>{out+=es
 function detail(c){
  stop();hush();curMod=c.m.id;path(c.m.id);const i=all.indexOf(c),pv=all[i-1],nx=all[i+1],df=DF[c.t]||[c.d],ex=EX[c.t]||{},parts=pc(c);
  view.innerHTML=`<div class="crumb"><button class="btn" id="back">← ${esc(c.m.name)}</button><span>${c.grp.num} ${esc(c.g)}</span></div>
- <div class="dhead"><h2><em class="dn">${c.num}</em>${esc(c.t)}</h2><button class="btn${done.has(c.id)?' on':''}" id="mark">${done.has(c.id)?'✓ Learned':'Mark as learned'}</button></div>
+ <div class="dhead"><h2><em class="dn">${c.num}</em>${esc(c.t)}</h2><div class="dact"><a class="btn" target="_blank" rel="noopener" href="${fbUrl(c)}">Suggest a fix</a><button class="btn${done.has(c.id)?' on':''}" id="mark">${done.has(c.id)?'✓ Learned':'Mark as learned'}</button></div></div>
  <div class="def"><b>In simple words</b><div class="dtxt">${esc(df[0])}</div>${df[1]?`<details><summary>Explain more</summary><p>${esc(df[1])}</p></details>`:''}</div>
  <div class="split">
   <section class="panel"><div class="ph"><div class="seg" id="mode">${parts?'<button data-v="scene" aria-pressed="true">Picture lesson</button>':''}<button data-v="flow" aria-pressed="${!parts}">Flow</button></div><span class="cnt" id="cnt"></span></div>

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Open the app
+    url: https://pooja-manvani.github.io/csharp-unboxed/
+    about: Find the concept first, then use its "Suggest a fix" button to pre-fill the form.

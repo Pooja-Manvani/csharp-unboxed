@@ -1,0 +1,23 @@
+name: Feature idea
+description: Suggest a new feature, topic or improvement for the app
+title: "[idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like to see, and how would it help you learn?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - New topic / module
+        - Learning experience (quizzes, progress, notes...)
+        - Visuals / animations
+        - Audio narration
+        - Mobile experience
+        - Other
