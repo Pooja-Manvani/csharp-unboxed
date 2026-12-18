@@ -262,6 +262,11 @@ main{padding:26px 24px 70px}
 
 <div id="ov"></div>
 <aside id="dr" aria-hidden="true" aria-label="Deep dive" role="dialog"></aside>
+<script>
+/* Analytics: set GC_CODE to your GoatCounter site code (https://YOURCODE.goatcounter.com) */
+window.GC_CODE='csharp-unboxed';
+if(/github\.io$/.test(location.hostname)){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=`https://${window.GC_CODE}.goatcounter.com/count`;g.dataset.goatcounterSettings='{"no_onload":true}';document.head.appendChild(g)}
+</script>
 <script src="data.js"></script>
 <script src="defs.js"></script>
 <script src="extras1.js"></script>
@@ -472,7 +477,10 @@ function drawer(c,node,btn){const x=EX[c.t].x[node];lastFocus=btn;
 function closeDr(){clearInterval(chainT);$('dr').classList.remove('open');$('ov').classList.remove('open');$('dr').setAttribute('aria-hidden','true');if(lastFocus)lastFocus.focus()}
 
 /* ---------- routing ---------- */
-function route(){const h=location.hash.slice(1),c=all.find(x=>x.id===h);if(c){detail(c);return}const m=M.find(x=>'m-'+x.id===h);if(m)curMod=m.id;list()}
+function route(){const h=location.hash.slice(1),c=all.find(x=>x.id===h);track(h,c);if(c){detail(c);return}const m=M.find(x=>'m-'+x.id===h);if(m)curMod=m.id;list()}
+/* ---------- visit analytics (GoatCounter, only on the live GitHub Pages site) ---------- */
+function track(h,c){if(!/github\.io$/.test(location.hostname))return;const path=location.pathname+(h?'#'+h:''),title=c?`${c.num} ${c.t}`:(h?h.replace(/^m-/,'Module: '):'Home');
+ let n=0;const send=()=>{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path,title,event:false})}else if(n++<20)setTimeout(send,300)};send()}
 function goGroup(gm,gid){$('q').value='';const scroll=()=>{const el=$(gid);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};if(location.hash==='#m-'+gm&&!P){scroll();return}curMod=gm;location.hash='m-'+gm;setTimeout(scroll,60)}
 $('trk').addEventListener('click',e=>{const g=e.target.closest('.sg');if(g){e.stopPropagation();goGroup(g.dataset.gm,g.dataset.g)}},true);
 view.addEventListener('click',e=>{const g=e.target.closest('.jump [data-g]');if(g)goGroup(g.dataset.gm,g.dataset.g)});
